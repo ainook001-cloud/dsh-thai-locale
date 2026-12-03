@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { parseDicts } from '../tools/lib/parse-dicts.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = readFileSync(join(root, 'lib', 'client.js'), 'utf8');
@@ -47,7 +48,10 @@ test('เพิ่มภาษา th พร้อม fallback en และ th-ro
 
 test('ลงทะเบียนทุก namespace', () => {
   const { calls } = boot();
-  assert.equal(calls.dicts.length, 75);
+  // นับจากก้อนพจนานุกรมจริง ไม่ตรึงตัวเลข ให้เพิ่ม namespace ได้โดยไม่ต้องแก้เทสต์
+  const { th } = parseDicts(src);
+  assert.equal(calls.dicts.length, Object.keys(th).length);
+  assert.ok(Object.keys(th).length >= 88, 'namespace ควรมีอย่างน้อย 88');
 });
 
 test('ทุก namespace มีคีย์ไทย และทุก namespace ที่เขียนแล้วมี th-roast', () => {

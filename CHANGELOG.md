@@ -3,6 +3,40 @@
 บันทึกการเปลี่ยนแปลงของ dsh-thai-locale เรียงจากใหม่ไปเก่า
 รูปแบบเลขเวอร์ชันดูที่ [VERSIONING.md](VERSIONING.md)
 
+## 1.6.1 — ตามเอนจิ้น 0.2.2-rc.5: เพิ่ม 10 namespace ใหม่ 941 คีย์
+
+**คีย์ไทย: 4,601 → 5,721 (75 → 88 namespace)**
+
+เอนจิ้นเปลี่ยนจาก 0.2.1-rc.2 เป็น 0.2.2-rc.5 (ชื่อแพ็กเกจแอปเปลี่ยนจาก `com.dsh.android` เป็น `com.dsh.mybuild` ด้วย) ทําให้มี namespace และคีย์ใหม่ที่ยังไม่มีคําแปลไทย ตรวจด้วยการรันบันเดิล client ของเอนจิ้นใน vm แล้วดึงพจนานุกรม `zh`/`en` ที่ลงทะเบียนจริง 68 namespace เทียบกับ `thDicts` ทีละคีย์
+
+**10 namespace ใหม่ (543 คีย์ ที่ต้นทางมีแต่ไทยไม่มีเลย)**
+
+| namespace | คีย์ | หน้าจอ |
+|---|---|---|
+| `liveshare` | 223 | แชร์เซสชัน (สิทธิ์, Relay, ผู้ดู, เหตุผลที่ถูกปฏิเสธ) |
+| `stats` | 177 | ตารางสถิติเทิร์น/ขั้น/โทเคน |
+| `cuaPermissions` | 66 | สิทธิ์การใช้คอมพิวเตอร์ (Windows/macOS) |
+| `creationRecommendations` | 53 | สร้างหน้า/ปลั๊กอินจากคําแนะนํา |
+| `fileActions` | 12 | เมนูจัดการไฟล์ |
+| `entryCustomization` | 7 | ปักหมุดรายการไว้แถบด้านข้าง |
+| `contextMenu` | 2 · `account.notifications` 1 · `fileDrag` 1 · `messageQuotes` 1 | ข้อความสั้น |
+
+**เติมคีย์ที่ขาดใน namespace เดิม (398 คีย์)** — ตัวใหญ่คือ `pluginManager` 75 (หน้าอัปเดต/เวอร์ชัน), `schedule.manager` 71, `settings.models` 40 (นโยบายลองใหม่), `sidebarFiles` 36 (ค้นหาไฟล์), `settings` 24 (ช่องทางอัปเดตเดสก์ท็อป), `settings.webSearch` 24, `conversation` 24 และ `agent-team`, `chat`, `open-in-app`, `pluginMarket`, `schedule.catalog`, `trajectory`, `sidebar`, `sidebarRight`, `sidebarTerminal`, `subagent`, `question`, `session-log-download`
+
+**ปลั๊กอินภายนอก** — `dshOps` 52 (จาก `dsh-ops`), `logicprobe.plugins` 8 และ `dsh-opencode` 119 (คีย์ชุดเดียวกับ `dsh-opencode-patch` จึงคัดลอกคําแปลที่ตรวจแล้วมาใช้)
+
+**แก้ค่าไทยที่ต้นทางเปลี่ยนไป 5 คีย์** — `frequency.cron`/`frequency.cronLocal` ทั้ง `schedule.catalog` และ `schedule.manager` (ต้นทางเปลี่ยนเป็น `Custom`) และ `settings.webSearch.baseUrlHint` ที่เดิม hardcode `/messages` แทนการใช้ `{path}` (ตัวตรวจ placeholder จับได้)
+
+**เครื่องมือ**
+- `tools/extract-engine-source.mjs` (ใหม่) — รันบันเดิล client ของเอนจิ้นใน vm แล้วเก็บพจนานุกรม `zh`/`en` ที่ลงทะเบียนจริงเป็น `tools/engine-source.json` (ไม่อยู่ใน git) รันด้วย `npm run engine:source`
+- `tools/check-coverage.mjs` — เทียบกับ snapshot นี้เป็นหลัก (68 namespace / 3,589 คีย์ ตรงกับไทยทั้งหมด) เดิมสแกนแบบ static ซึ่งจับคู่ได้ 0 namespace ในรุ่นใหม่; หาโฟลเดอร์เอนจิ้นเองจาก `DSH_HOME` ไม่ตรึงชื่อแพ็กเกจแอปแล้ว
+- `tools/lib/find-engine.mjs` (ใหม่) — ใช้ร่วมกับตัวติดตั้งการ์ด/โลเคลัล
+- `tests/client-plugin.test.mjs` — เลิกตรึงจํานวน namespace ที่ 75 แล้วนับจากพจนานุกรมจริง
+
+**ตรวจหลังปล่อย**: `--check` ผ่าน · `check-translations` 0 ข้อผิดพลาด · `check-roast` 0 · `check-coverage` 0 · `node --test` 6/6
+
+**ยังไม่ได้ทํา**: ชุดกวนตีนของคีย์ใหม่ 722 คีย์ (ยัง fallback ไปไทยธรรมดา) — ตัวตรวจรายงานตรง ๆ ว่า "ยังไม่เขียน 722"
+
 ## 1.6.0 — แปล UI ข้างในปลั๊กอิน 379 ข้อความ
 
 **UI ของปลั๊กอินเอง: 624 → 1,003 คีย์ (15 ไฟล์)**

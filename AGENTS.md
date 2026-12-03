@@ -45,9 +45,9 @@ window.__ModuleLoader__.load({ id: "dsh-thai-locale", factory: () => { /* ... */
 ```
 
 ภายใน factory:
-- `const thDicts = { "<namespace>": { "<key>": "<ข้อความไทย>" } }` เก็บคำแปล (4,601 คีย์ ใน 75 namespace) นี่คือส่วนที่แก้
-- `const thRoastDicts = { "<namespace>": { "<key>": "<ข้อความกวนตีน>" } }` ชุดภาษาไทยกวนตีน ครบทุก 75 namespace / 4,601 คีย์ เท่า `thDicts` — เขียนใหม่จริง 2,988 คีย์ + คงเดิม 1,613 คีย์ (ชื่อแบรนด์/คำสั่ง/ตัวเลข/สัญลักษณ์) แหล่งแก้คือ `tools/roast-source/<namespace>.json` ไม่ใช่ `lib/client.js`
-- `apply(ctx)` ใช้ `ctx.locale` (`runtime`) เรียก `addLanguage({ id: "th", label: "ไทย", fallback: "en" })` แล้วเรียก `addLanguage({ id: "th-roast", label: "ไทย (กวนตีน)", fallback: "th" })` (ห่อ try/catch), จากนั้น `runtime.register(ns, { th: dict, "th-roast": roast })` ทุก 75 namespace, แล้ว `runtime.setLocale("th")` ทุกคำสั่งห่อ try/catch โดยตั้งใจ: จุดเดียวล้มเหลวต้องไม่ปิดปลั๊กอินทั้งตัว
+- `const thDicts = { "<namespace>": { "<key>": "<ข้อความไทย>" } }` เก็บคำแปล (5,721 คีย์ ใน 88 namespace) นี่คือส่วนที่แก้
+- `const thRoastDicts = { "<namespace>": { "<key>": "<ข้อความกวนตีน>" } }` ชุดภาษาไทยกวนตีน — เขียนกวนจริง 2,988 คีย์ใน 75 namespace (คีย์ที่เป็นชื่อแบรนด์/คําสั่ง/ตัวเลข/สัญลักษณ์ 2,011 คีย์คงเดิม และอีก 722 คีย์ที่ยังไม่เขียนจะ fallback ไปไทยธรรมดาเอง) แหล่งแก้คือ `tools/roast-source/<namespace>.json` ไม่ใช่ `lib/client.js` แล้วรัน `npm run roast:build`
+- `apply(ctx)` ใช้ `ctx.locale` (`runtime`) เรียก `addLanguage({ id: "th", label: "ไทย", fallback: "en" })` แล้วเรียก `addLanguage({ id: "th-roast", label: "ไทย (กวนตีน)", fallback: "th" })` (ห่อ try/catch), จากนั้น `runtime.register(ns, { th: dict, "th-roast": roast })` ทุก 88 namespace, แล้ว `runtime.setLocale("th")` ทุกคำสั่งห่อ try/catch โดยตั้งใจ: จุดเดียวล้มเหลวต้องไม่ปิดปลั๊กอินทั้งตัว
 - `exports.inject = ["locale"]` และ `exports.name = "dsh-thai-locale"` เป็นสิ่งที่ DSH ต้องการ
 
 ลำดับ fallback ตอนรันคือ `th-roast → th → en` และ `th → en` (ไทยที่ขาดแสดงอังกฤษ ไม่ใช่จีน) — `en` เป็นตัวจบสายบังคับของระบบ DSH ไม่อนุญาตให้มี zh ต่อจาก en
@@ -77,7 +77,7 @@ node tools/install-plugin-cards.mjs  # ติดตั้งการ์ดป�
 node tools/install-plugin-ui.mjs     # แปะคำแปล UI
 ```
 
-และยืนยันจำนวนคีย์ไม่เปลี่ยน (4601 ตอนที่เขียน) เว้นแต่ตั้งใจเพิ่มหรือลบคีย์
+และยืนยันจำนวนคีย์ไม่เปลี่ยน (5721 ตอนที่เขียน) เว้นแต่ตั้งใจเพิ่มหรือลบคีย์
 
 ## ข้อจำกัดที่ทราบ
 

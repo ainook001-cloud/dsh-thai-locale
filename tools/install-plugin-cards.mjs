@@ -14,13 +14,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { findEngine } from './lib/find-engine.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mapPath = path.join(root, 'plugin-locales', 'cards', 'th.txt');
-const engineRoot =
-  process.argv[2] ??
-  process.env.DSH_ENGINE_NODE_MODULES ??
-  '/data/user/0/com.dsh.android/files/engine/node_modules';
+const engineRoot = process.argv[2] ?? findEngine();
 const profileRoot = path.join(process.env.HOME ?? '', '.dsh', 'profiles', 'web', 'node_modules');
 
 if (!fs.existsSync(mapPath)) {

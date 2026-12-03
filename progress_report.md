@@ -50,7 +50,7 @@
 
 ```
 node --check lib/client.js             PASS
-node tools/check-translations.mjs      4,601 คีย์, 0 ข้อผิดพลาด, 0 คำเตือน
+node tools/check-translations.mjs      5,721 คีย์, 0 ข้อผิดพลาด, 0 คำเตือน
 node tools/check-roast.mjs             0 ข้อผิดพลาด, ยังไม่เขียน 0
 node tools/check-coverage.mjs          0 ข้อผิดพลาด, เทียบซอร์ส 8 ns / 143 คีย์ ตรงหมด
 node --test tests/*.test.mjs           10/10 ผ่าน

@@ -51,6 +51,13 @@ export function replaceRoastBlock(src, dict) {
   return src.slice(0, range.start - ROAST_MARK.length) + block + src.slice(range.end);
 }
 
+export function replaceThBlock(src, dict) {
+  const range = objectRange(src, TH_MARK);
+  if (!range) throw new Error("หาบล็อก thDicts ไม่เจอ");
+  const block = TH_MARK + JSON.stringify(dict, null, 1) + ";";
+  return src.slice(0, range.start - TH_MARK.length) + block + src.slice(range.end);
+}
+
 export function placeholders(text) {
   return (String(text).match(/\{\w+\}/g) || []).sort().join(",");
 }

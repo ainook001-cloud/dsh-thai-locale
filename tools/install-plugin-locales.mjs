@@ -16,12 +16,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { findEngine } from "./lib/find-engine.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcRoot = path.join(root, "plugin-locales", "experimental");
 
 const defaultTarget = path.join(
-  process.env.DSH_ENGINE_NODE_MODULES ?? "/data/user/0/com.dsh.android/files/engine/node_modules",
+  findEngine(),
   "@deepseek-ai",
 );
 const target = process.argv[2] || defaultTarget;

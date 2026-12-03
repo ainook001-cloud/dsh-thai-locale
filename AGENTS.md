@@ -20,6 +20,8 @@
 | `tools/check-translations.mjs` | ตัวตรวจแบบไม่พึ่ง dependency หารูปแบบความเสียหาย รันด้วย `node tools/check-translations.mjs` (หรือ `npm run check`) |
 | `tools/check-roast.mjs` | ตรวจคุณภาพชุดกวน (placeholder, อักษรต้องห้าม, คําท้ายซ้ํา, ความยาว) |
 | `tools/check-coverage.mjs` | ตรวจ coverage 3 ทาง: `th` กับ `th-roast`, เทียบซอร์ส `zh`/`en` ของแพ็กเกจเอนจิน, จับคีย์ที่ไม่มีต้นทาง |
+| `tools/extract-engine-source.mjs` | รันบันเดิล client ของเอนจิ้นใน vm แล้วดัก `locale.register` + Map ของ LocaleRuntime เก็บพจนานุกรม `zh`/`en` ที่ลงทะเบียนจริงเป็น `tools/engine-source.json` (ไม่อยู่ใน git) — รันด้วย `npm run engine:source` |
+| `tools/lib/find-engine.mjs` | หาโฟลเดอร์ node_modules ของเอนจิ้นจาก `DSH_HOME` ไม่ตรึงชื่อแพ็กเกจแอป (ใช้ร่วมกับ `check-coverage` และตัวติดตั้ง) |
 | `TRANSLATION_REVIEW.md` | รายการข้อความที่น่าสงสัยว่าอาจยังพิมพ์ผิด |
 | `TRANSLATION_STATUS.md` | สถานะการตรวจคำแปล 178 รายการ (pending / reviewed / wontfix) |
 | `VERSIONING.md` | กฎการขึ้นเลขเวอร์ชัน (major / minor / patch / เลขตัวที่สี่) |
@@ -81,7 +83,7 @@ node tools/install-plugin-ui.mjs     # แปะคำแปล UI
 
 ## ข้อจำกัดที่ทราบ
 
-- รีโปนี้ไม่มีไฟล์ต้นฉบับภาษาอังกฤษ จึงยืนยันความครอบคลุมของคีย์ทั้งชุดที่นี่ไม่ได้ อย่ากลับไปอ้าง "100%" ถ้าไม่มีต้นฉบับให้เทียบ
+- ตอนนี้ยืนยันความครอบคลุมได้จริงจาก snapshot ของเอนจิ้น (`npm run engine:source && npm run coverage`) แต่ยังอ้าง "100%" ของทั้งแอปไม่ได้ เพราะปลั๊กอินภายนอกบางตัวใช้ระบบภาษาเองและ snapshot ครอบได้เฉพาะบันเดิลที่รันผ่าน vm
 - บางคำยังสงสัยว่าพิมพ์ผิด รายการอยู่ใน `TRANSLATION_REVIEW.md` ให้แก้ตามบริบท หลายรายการถูกต้องอยู่แล้ว
 - ประกาศรองรับทั้ง DSH Web และ DSH Desktop (Desktop เป็น Electron ที่รัน Web UI ชุดเดียวกัน) แต่ยังไม่ได้ทดสอบติดตั้งจริงบนเดสก์ท็อป
 - คำสั่งติดตั้งใน README (`dsh plugin --profile web add dsh-thai-locale`) ตรวจกับซอร์สโค้ด DSH แล้วว่าเป็นคำสั่งที่ถูกต้อง

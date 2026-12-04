@@ -20,6 +20,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mapPath = path.join(root, 'plugin-locales', 'cards', 'th.txt');
 const engineRoot = process.argv[2] ?? findEngine();
 const profileRoot = path.join(process.env.HOME ?? '', '.dsh', 'profiles', 'web', 'node_modules');
+// ปลั๊กอินที่ติดตั้งแบบ link (เช่น dsh-core-memory, dsh-preset-razor) อยู่ที่นี่
+const homeRoot = path.join(process.env.HOME ?? '', '.dsh', 'node_modules');
+// ปลั๊กอินภายใน bundle (เช่น dsh-android-*) ซ้อนอยู่ใต้โฟลเดอร์ของ bundle
+const nestedRoots = fs.existsSync(homeRoot)
+  ? fs.readdirSync(homeRoot, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && fs.existsSync(path.join(homeRoot, e.name, 'node_modules')))
+      .map((e) => path.join(homeRoot, e.name, 'node_modules'))
+  : [];
 
 if (!fs.existsSync(mapPath)) {
   console.error('ไม่พบไฟล์คำแปล:', mapPath);
@@ -45,11 +53,17 @@ for (const [pkg, text] of map) {
   const candidates = [
     path.join(engineRoot, pkg),
     path.join(profileRoot, pkg),
+    path.join(homeRoot, pkg),
+    ...nestedRoots.map((r) => path.join(r, pkg)),
   ];
-  const dir = candidates.find((d) => fs.existsSync(path.join(d, 'locale')));
+  // แพ็กเกจที่มีโฟลเดอร์ locale คือตัวที่ DSH อ่าน th.json จากมัน
+  const dir = candidates.find((d) => fs.existsSync(path.join(d, 'locale')))
+    ?? candidates.find((d) => fs.existsSync(d));
   if (!dir) { missing.push(pkg); continue; }
 
-  const target = path.join(dir, 'locale', 'th.json');
+  const localeDir = path.join(dir, 'locale');
+  if (!fs.existsSync(localeDir)) fs.mkdirSync(localeDir, { recursive: true });
+  const target = path.join(localeDir, 'th.json');
   if (fs.existsSync(target)) overwritten++;
   fs.writeFileSync(target, JSON.stringify({ meta: text }, null, 2) + '\n');
   written++;

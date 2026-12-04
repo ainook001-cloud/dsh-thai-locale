@@ -1,7 +1,7 @@
 {
   "name": "dsh-thai-locale",
-  "version": "1.6.1",
-  "description": "ชุดภาษาไทยสําหรับ DSH Web (ทดสอบกับ 0.2.2-rc.5) — เพิ่มภาษา th และไทยกวนตีน th-roast (fallback th-roast → th → en) ครบ 5,721 คีย์ใน 88 namespace; คําแปลกวนมาจาก tools/roast-source ที่สร้างซ้ําได้; คาดว่าใช้ได้บน DSH Desktop ที่รัน Web UI เดียวกัน แต่ยังไม่ได้ทดสอบติดตั้งจริง",
+  "version": "1.6.2",
+  "description": "ชุดภาษาไทยสําหรับ DSH Web (ทดสอบกับ 0.2.2-rc.5) — เพิ่มภาษา th และไทยกวนตีน th-roast (fallback th-roast → th → en) ครบ 5,721 คีย์ใน 88 namespace; แปล UI หน้า「AI 回复风格」(สไตล์การตอบ) ของ dsh-core-memory 43 ข้อความ และการ์ดปลั๊กอิน dsh-android-* 15 รายการ; คําแปลกวนมาจาก tools/roast-source ที่สร้างซ้ําได้",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {

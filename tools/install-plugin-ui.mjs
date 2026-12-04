@@ -44,6 +44,14 @@ const entryFile = {
   humanizer: 'lib/index.js',
   'ppt-master': 'lib/runner.js',
   'ppt-master-tools': 'lib/tools.js',
+  'core-memory': 'lib/client.js',
+  'core-memory-persona': 'lib/persona.js',
+};
+
+/** ไฟล์คำแปลที่อยู่ปลั๊กอินเดียวกัน แต่ชื่อไฟล์ไม่ตรงกับชื่อแพ็กเกจ */
+const pkgOverride = {
+  'core-memory': 'dsh-core-memory',
+  'core-memory-persona': 'dsh-core-memory',
 };
 
 let plugins = 0;
@@ -59,9 +67,10 @@ for (const file of fs.readdirSync(uiDir)) {
   if (!rel) { skipped.push(name + ' (ไม่มีในรายการ)'); continue; }
 
   // หาโฟลเดอร์แพ็กเกจ: dsh-<name> ตรง ๆ ก่อน แล้วค่อยหาแบบ scoped หรือชื่อลงท้าย -<name>
+  const pkg = pkgOverride[name] ?? 'dsh-' + pkgName(name);
   const candidates = [
-    path.join(nm, 'dsh-' + pkgName(name), rel),
-    path.join(nm, '@cccuuuhhh', 'dsh-' + name, rel),
+    path.join(nm, pkg, rel),
+    path.join(nm, '@cccuuuhhh', pkg, rel),
   ];
   let target = candidates.find((p) => fs.existsSync(p));
   if (!target) {
